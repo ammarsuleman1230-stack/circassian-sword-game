@@ -22,20 +22,20 @@ def noise(d,lo,hi):
     n=int(d*SR);X=np.fft.rfft(rng.standard_normal(n));f=np.fft.rfftfreq(n,1/SR);X*=1/(1+(lo/np.maximum(f,1))**4)/(1+(f/hi)**4);x=np.fft.irfft(X,n);return x/np.abs(x).max()
 def gl(f1,f2,d,curve=1,vib=0):
     t=T(d);k=(t/d)**curve;f=f1*(f2/f1)**k*(1+vib*np.sin(2*np.pi*6*t));return np.sin(2*np.pi*np.cumsum(f)/SR)
-# ---- music: 96 bpm -> 2.5 s bars, exactly 120 bars ----
-B=.625;MAJ=[(48,[60,64,67]),(45,[57,60,64]),(41,[57,60,65]),(43,[59,62,67])];MIN=[(45,[57,60,64]),(41,[57,60,65]),(38,[57,62,65]),(40,[56,59,64])]
+# ---- music: 120 bpm -> 2 s bars, exactly 150 bars ----
+B=.5;MAJ=[(48,[60,64,67]),(45,[57,60,64]),(41,[57,60,65]),(43,[59,62,67])];MIN=[(45,[57,60,64]),(41,[57,60,65]),(38,[57,62,65]),(40,[56,59,64])]
 MEL=[[(0,76,1),(1,79,.5),(1.5,81,.5),(2,79,1),(3,76,1)],[(0,72,1),(1,76,1),(2,74,.5),(2.5,72,.5),(3,69,1)],[(0,69,.5),(.5,72,.5),(1,77,1),(2,76,.5),(2.5,72,.5),(3,72,1)],[(0,74,1),(1,79,.5),(1.5,76,.5),(2,74,2)],
      [(0,76,1),(1,79,.5),(1.5,81,.5),(2,84,1),(3,79,1)],[(0,81,1),(1,79,.5),(1.5,76,.5),(2,72,1),(3,76,1)],[(0,77,.5),(.5,76,.5),(1,72,1),(2,74,.5),(2.5,76,.5),(3,77,1)],[(0,74,.5),(.5,76,.5),(1,79,1),(2,72,2)]]
 SAD=[[(0,76,1.5),(1.5,74,.5),(2,72,2)],[(0,72,1.5),(1.5,71,.5),(2,69,2)],[(0,74,1.5),(1.5,72,.5),(2,69,2)],[(0,71,2),(2,68,2)]]
 # mood: minor?, melody inst, melody gain, plucks per bar, bass, pad gain, perc, transpose
-M=dict(dawn=(0,'flute',.10,4,0,.05,0),happy=(0,'marimba',.24,8,1,.025,1),curious=(0,'pizz',.17,4,1,.02,0),wait=(0,'pizz',.13,4,1,.012,1),busy=(0,'marimba',.24,8,1,.02,1),sad=(1,'flute',.10,2,0,.05,0),gentle=(0,'flute',.095,4,1,.04,0),lullaby=(0,'glock',.12,4,0,.05,0),wonder=(0,'glock',.13,8,0,.055,0),storm=(1,None,0,8,1,.07,0),brave=(0,'flute',.12,8,1,.065,0),triumph=(0,'marimba',.25,8,1,.06,1),finale=(0,'marimba',.26,8,1,.06,1))
+M=dict(party=(0,'marimba',.27,8,1,.045,2),dawn=(0,'flute',.10,4,0,.05,0),happy=(0,'marimba',.24,8,1,.025,1),curious=(0,'pizz',.21,8,1,.025,1),wait=(0,'pizz',.16,8,1,.012,1),busy=(0,'marimba',.24,8,1,.02,1),sad=(1,'flute',.10,2,0,.05,0),gentle=(0,'flute',.11,8,1,.04,1),lullaby=(0,'glock',.12,4,0,.05,0),wonder=(0,'glock',.14,8,1,.055,1),storm=(1,None,0,8,1,.07,0),brave=(0,'flute',.12,8,1,.065,0),triumph=(0,'marimba',.26,8,1,.06,2),finale=(0,'marimba',.27,8,1,.055,2))
 def mood(t):
     for s in tl:
         if t<s['t0']+s['d']-.01:return s['mood']
     return tl[-1]['mood']
 INS=dict(marimba=lambda m,d:marimba(m),glock=lambda m,d:glock(m),pizz=lambda m,d:pizz(m),flute=lambda m,d:flute(m,d*B*.96))
-for b in range(118):
-    t0=b*2.5;q=b%4
+for b in range(148):
+    t0=b*2.;q=b%4
     pm=M[mood(t0)];bs,ch=(MIN if pm[0] else MAJ)[q]
     if pm[5]:
         for m in ch:put(mus,t0,pad(m,2.9),pm[5])
@@ -43,13 +43,18 @@ for b in range(118):
         w=M[mood(t0+o*B)]
         if w[1]:
             put(mus,t0+o*B,INS[w[1]](m,d),w[2],.12)
-            if w is M['triumph'] or w is M['finale']:put(mus,t0+o*B,glock(m+12),.05,-.3)
+            if w[6]==2:put(mus,t0+o*B,glock(m+12),.05,-.3)
     for k in range(8):
         t=t0+k*B/2;w=M[mood(t)]
         if k%(8//w[3])==0:put(mus,t,marimba([ch[0],ch[1],ch[2],ch[1]][(k//(8//w[3]))%4]-(12 if w[0] else 0),.6),.085,-.3)
         if w[4] and k in(0,4):put(mus,t,pizz(bs if k==0 else bs+7,.8),.26)
-        if w[6] and k%2:put(mus,t,noise(.05,5000,12000)*np.exp(-T(.05)*70),.035,.35)
-for i,m in enumerate([60,64,67,72,76,84]):put(mus,295+i*.16,glock(m,3),.13)
+        if w[6] and k%2:put(mus,t,noise(.05,5000,12000)*np.exp(-T(.05)*70),.045,.35)
+        if w[6]==2:
+            if k in(0,4):put(mus,t,gl(130,48,.16)*np.exp(-T(.16)*14),.34)
+            if k in(2,6):put(mus,t,noise(.12,900,4500)*np.exp(-T(.12)*32),.13,.1)
+            if k%2 or k==4:
+                for j,m in enumerate(ch):put(mus,t+j*.012,pizz(m+12,.3),.06,.4)
+for i,m in enumerate([60,64,67,72,76,84]):put(mus,296+i*.12,glock(m,3),.13)
 # ---- effects ----
 def ex(d,k):return np.exp(-T(d)*k)
 def seq(*p):
@@ -58,7 +63,29 @@ def seq(*p):
     return o
 nd=lambda n:noise(n,300,3000)
 def bump(d,p=1):return np.sin(np.pi*T(d)/d)**p
+# Fanu's wordless voice: harmonic source shaped by two vowel formants
+def voice(ps,d,F1=750,F2=1700,br=.02,am=None):
+    t=T(d);f=np.interp(t/d,np.linspace(0,1,len(ps)),ps)*(1+.012*np.sin(2*np.pi*6.5*t));ph=2*np.pi*np.cumsum(f)/SR;x=np.zeros(len(t))
+    for k in range(1,14):
+        h=f*k;x+=np.sin(k*ph)*(np.exp(-((h-F1)/330)**2)+.45*np.exp(-((h-F2)/420)**2)+.10/k)
+    x+=br*noise(d,1500,6000);x/=np.abs(x).max();e=env(len(t),.025,min(.09,d*.4));return x*e
+def laugh(base,n,gap=.155):return seq(*[(i*gap,voice([base*(1.12-.035*i),base*(1.3-.035*i),base*(.98-.035*i)],.115,800,2000,.05)*(1-.05*i)) for i in range(n)])
+def G5(i):
+    m=[72,76,79,81,84][i];x=marimba(m,.7);y=glock(m+12,.7);return .3*x+.13*y
 FX=dict(
+ **{f'n{i}':(lambda i=i:G5(i)) for i in range(5)},
+ giggle=lambda:.24*laugh(470,6),giggle2=lambda:.2*laugh(720,5,.13),
+ ooh=lambda:.22*voice([400,560,500],.45,430,1000),aww=lambda:.21*voice([470,430,300],.7,720,1250),
+ hmm=lambda:.2*voice([330,350,420],.5,320,800,.0),gasp=lambda:.24*voice([480,760],.22,800,1900,.25),
+ ah=lambda:.2*voice([420,520],.4,850,1500,.12),ah2=lambda:.24*voice([500,680],.45,850,1500,.12),
+ achoo=lambda:.38*seq((0,noise(.22,1800,8000)*bump(.22,.5)),(.12,voice([720,520,380],.35,480,1100,.15))),
+ grr=lambda:.2*voice([260,300,250],.5,450,1100,.05)*(1+.5*np.sin(T(.5)*2*np.pi*26))/1.5,
+ yawn=lambda:.17*voice([360,520,470,280],1.1,700,1200,.06),boo=lambda:.26*voice([420,640,560],.4,430,950),
+ smooch=lambda:.25*seq((0,gl(900,1900,.07)*bump(.07)),(.07,noise(.03,1500,6000)*.5)),
+ tada=lambda:.13*seq(*[(i*.09,marimba(m,1.2)+.6*glock(m+12,1.2)) for i,m in enumerate([67,72,76])],(.27,sum(marimba(m,1.4)+.5*glock(m+12,1.4) for m in(72,76,79,84))*.7)),
+ splat=lambda:.36*seq((0,gl(260,70,.18)*ex(.18,12)),(0,noise(.3,300,2800)*ex(.3,12))),
+ swish=lambda:.26*noise(.6,600,5000)*bump(.6,2),
+ sparkle=lambda:.1*seq(*[(i*.05,glock(m,.8)) for i,m in enumerate([96,93,91,88,84,81])]),
  bird=lambda:.10*seq(*[(i*.17,gl(2600+300*(i%2),3700,.11)*bump(.11)) for i in range(4)]),
  door=lambda:.2*seq((0,gl(300,430,.25)*bump(.25)*.5),(.28,gl(180,90,.1)*ex(.1,25))),
  pop=lambda:.3*gl(320,980,.09)*env(int(.09*SR),.004,.03),
@@ -90,8 +117,8 @@ FX=dict(
 for s in tl:
     for t,n in s['sfx']:
         if n=='rain':
-            d=14.6 if s['name']=='storm' else 15.5;x=noise(d,900,7000);e=np.interp(T(d),[0,1.5,d-(.6 if s['name']=='storm' else 6),d],[0 if s['name']=='storm' else .8,1,1 if s['name']=='storm' else .8,0 if s['name']!='storm' else 0]);put(fx,s['t0']+t,x*e*.085)
-        else:put(fx,s['t0']+t,FX[n](),1,rng.uniform(-.25,.25))
+            d=s['d']-t+.2 if s['name']=='storm' else s['d'];x=noise(d,900,7000);e=np.interp(T(d),[0,1.2,d-(.4 if s['name']=='storm' else 5),d],[0 if s['name']=='storm' else .8,1,1 if s['name']=='storm' else .8,0 if s['name']!='storm' else 0]);put(fx,s['t0']+t,x*e*.085)
+        else:put(fx,max(0,s['t0']+t-(.5 if n=='swish' else 0)),FX[n](),1.25 if n not in('step','cricket') else 1,rng.uniform(-.25,.25))
 # light room reverb
 def rev(x,mix):
     n=int(1.3*SR);o=x.copy();L=1<<int(np.ceil(np.log2(len(x)+n)))
@@ -101,4 +128,6 @@ def rev(x,mix):
 def save(x,p):
     x=x[:DUR*SR];x[-int(.6*SR):]*=np.linspace(1,0,int(.6*SR))[:,None]
     w=wave.open(p,'wb');w.setnchannels(2);w.setsampwidth(2);w.setframerate(SR);w.writeframes((np.clip(x,-1,1)*32767).astype('<i2').tobytes());w.close()
-m=rev(mus,.3);f=rev(fx,.18);k=.85/np.abs(m+f).max();o=sys.argv[2];save(m*k,o+'/music.wav');save(f*k,o+'/sfx.wav');save((m+f)*k,o+'/mix.wav');print('peak gain',k,'music rms',np.sqrt(((m*k)**2).mean()),'sfx rms',np.sqrt(((f*k)**2).mean()))
+m=rev(mus,.24)*.8;f=rev(fx,.14)
+lv=np.abs(f).max(1);w=int(.06*SR);cs=np.cumsum(np.r_[0,lv]);sm=np.zeros(len(lv));sm[w:]=(cs[w+1:]-cs[1:-w])/w  # music ducks a little under effects
+m=m*(1-.4*np.clip(sm*7,0,1))[:,None];k=1.25/np.abs(m+f).max();m*=k;f*=k;k=1;o=sys.argv[2];save(m*.6,o+'/music.wav');save(f*.6,o+'/sfx.wav');save(np.tanh((m+f)*.95),o+'/mix.wav');print('peak gain',k,'music rms',np.sqrt(((m*k)**2).mean()),'sfx rms',np.sqrt(((f*k)**2).mean()))

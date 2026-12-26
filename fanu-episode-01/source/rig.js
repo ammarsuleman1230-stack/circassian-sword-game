@@ -8,7 +8,7 @@ function kf(t,a){if(t<=a[0][0])return a[0][1];for(let i=1;i<a.length;i++)if(t<a[
 function G(name,fn){if(c.group)c.group(name);c.save();fn();c.restore();if(c.endGroup)c.endGroup()}
 function ell(x,y,rx,ry,col,rot=0){c.beginPath();c.ellipse(x,y,Math.max(rx,.01),Math.max(ry,.01),rot,0,7);c.fillStyle=col;c.fill()}
 function line(pts,w,col){c.beginPath();c.moveTo(pts[0],pts[1]);if(pts.length==6)c.quadraticCurveTo(pts[2],pts[3],pts[4],pts[5]);else c.lineTo(pts[2],pts[3]);c.lineWidth=w;c.lineCap='round';c.lineJoin='round';c.strokeStyle=col;c.stroke()}
-const BASE={open:.55,droop:0,one:0,wave:0,flut:.15,happy:0,eye:1,brow:0,browY:0,smile:.45,mo:0,aL:18,aR:18,shiver:0,puff:0,lean:0,sq:0,lx:0,ly:0,fan:1,fanRot:0};
+const BASE={open:.55,droop:0,one:0,wave:0,flut:.15,happy:0,eye:1,brow:0,browY:0,smile:.45,mo:0,aL:18,aR:18,shiver:0,puff:0,lean:0,sq:0,lx:0,ly:0,fan:1,fanRot:0,pk:-1,pv:0};
 const EMO={
  calm:{},
  joy:{open:1.1,flut:1,happy:1,smile:1,mo:.8,aL:140,aR:140,browY:8},
@@ -43,7 +43,7 @@ function fanu(x,y,s,p,o={}){
  c.translate(0,-bob);c.translate(0,-35);c.rotate((p.lean||0)*D*(o.turn?Math.sign(st)||1:1));c.scale(1+sq*.8,1-sq);c.translate(0,35);
  const fan=()=>{c.save();c.translate(0,-292);c.rotate((p.fanRot||0)*D);const mid=[0,4,1,3,2];
   for(const i of mid){const n=i-2,step=lerp(5,33,p.open);let a=n*step+n*p.droop*37+Math.sin(T*13+i*1.3)*5*p.flut+Math.sin(T*1.7+i)*1.5;
-   let L=126*(1-p.droop*.25)*(p.fan||1)*(1-Math.abs(n)*.045);if(i==2)L*=1+.32*p.one;else L*=1-.28*p.one;L*=1+.17*p.wave*Math.max(0,Math.sin(T*5-i*1.1));
+   let L=126*(1-p.droop*.25)*(p.fan||1)*(1-Math.abs(n)*.045);if(i==2)L*=1+.32*p.one;else L*=1-.28*p.one;if(i==Math.round(p.pk))L*=1+.45*p.pv;L*=1+.17*p.wave*Math.max(0,Math.sin(T*5-i*1.1));
    G('fan_'+(i+1),()=>{const w=30*(p.fan||1);const sx=Math.sign(ct||1)*Math.max(Math.abs(ct),.3);c.scale(sx,1);c.rotate(a*D);
     c.beginPath();c.moveTo(-9,8);c.bezierCurveTo(-w*.8,-L*.35,-w*1.25,-L,0,-L);c.bezierCurveTo(w*1.25,-L,w*.8,-L*.35,9,8);c.closePath();c.fillStyle=i%2?C.peach:C.coral;c.fill();
     line([0,-L*.22,0,-L*.7],4,i%2?'#FFAE8E':'#EE6957')})}
