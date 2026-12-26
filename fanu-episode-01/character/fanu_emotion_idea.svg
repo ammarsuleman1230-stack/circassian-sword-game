@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" width="2000" height="2000">
+<g id="leg_left">
+<path transform="matrix(2.0000 0.0000 0.0000 2.0000 500.0000 900.0000)" d="M-42 -52L-46 -20" fill="none" stroke="#2FA8A2" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/>
+<path transform="matrix(2.0000 0.0000 0.0000 2.0000 408.0000 900.0000)" d="M-26 -34L26 -34C28 -22 36 -24 36 -6Q36 0 28 0L-28 0Q-36 0 -36 -6C-36 -24 -28 -22 -26 -34Z" fill="#F5B83D"/>
+<path transform="matrix(2.0000 0.0000 0.0000 2.0000 408.0000 900.0000)" d="M-24 -34L24 -34" fill="none" stroke="#DE9F27" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g id="leg_right">
+<path transform="matrix(2.0000 0.0000 0.0000 2.0000 500.0000 900.0000)" d="M42 -52L46 -20" fill="none" stroke="#2FA8A2" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/>
+<path transform="matrix(2.0000 0.0000 0.0000 2.0000 592.0000 900.0000)" d="M-26 -34L26 -34C28 -22 36 -24 36 -6Q36 0 28 0L-28 0Q-36 0 -36 -6C-36 -24 -28 -22 -26 -34Z" fill="#F5B83D"/>
+<path transform="matrix(2.0000 0.0000 0.0000 2.0000 592.0000 900.0000)" d="M-24 -34L24 -34" fill="none" stroke="#DE9F27" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g id="fan_1">
+<path transform="matrix(0.5077 -2.0612 1.8185 0.5755 500.0000 280.0200)" d="M-9 8C-24 -40.13 -37.5 -114.66 0 -114.66C37.5 -114.66 24 -40.13 9 8Z" fill="#FF7F6B"/>
+<path transform="matrix(0.5077 -2.0612 1.8185 0.5755 500.0000 280.0200)" d="M0 -25.23L0 -80.26" fill="none" stroke="#EE6957" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g id="fan_5">
+<path transform="matrix(0.5436 2.0494 -1.8080 0.6162 500.0000 280.0200)" d="M-9 8C-24 -40.13 -37.5 -114.66 0 -114.66C37.5 -114.66 24 -40.13 9 8Z" fill="#FF7F6B"/>
+<path transform="matrix(0.5436 2.0494 -1.8080 0.6162 500.0000 280.0200)" d="M0 -25.23L0 -80.26" fill="none" stroke="#EE6957" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g id="fan_2">
+<path transform="matrix(1.5286 -1.2560 1.1081 1.7327 500.0000 280.0200)" d="M-9 8C-24 -42.12 -37.5 -120.33 0 -120.33C37.5 -120.33 24 -42.12 9 8Z" fill="#FFC2A8"/>
+<path transform="matrix(1.5286 -1.2560 1.1081 1.7327 500.0000 280.0200)" d="M0 -26.47L0 -84.23" fill="none" stroke="#FFAE8E" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g id="fan_4">
+<path transform="matrix(1.4996 1.3001 -1.1470 1.6998 500.0000 280.0200)" d="M-9 8C-24 -42.12 -37.5 -120.33 0 -120.33C37.5 -120.33 24 -42.12 9 8Z" fill="#FFC2A8"/>
+<path transform="matrix(1.4996 1.3001 -1.1470 1.6998 500.0000 280.0200)" d="M0 -26.47L0 -84.23" fill="none" stroke="#FFAE8E" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g id="fan_3">
+<path transform="matrix(1.8875 0.0509 -0.0449 2.1394 500.0000 280.0200)" d="M-9 8C-24 -44.1 -37.5 -126 0 -126C37.5 -126 24 -44.1 9 8Z" fill="#FF7F6B"/>
+<path transform="matrix(1.8875 0.0509 -0.0449 2.1394 500.0000 280.0200)" d="M0 -27.72L0 -88.2" fill="none" stroke="#EE6957" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g id="body">
+<path transform="matrix(1.8880 0.0000 0.0000 2.1400 500.0000 904.9000)" d="M0 -312C74 -312 94 -252 110 -172C130 -84 88 -34 0 -34C-88 -34 -130 -84 -110 -172C-94 -252 -74 -312 0 -312Z" fill="#3DBFB8"/>
+</g>
+<g id="belly">
+<path transform="matrix(1.8880 0.0000 0.0000 2.1400 500.0000 904.9000)" d="M-78.00 -112.00a78.00 64.00 0 1 0 156.00 0a78.00 64.00 0 1 0 -156.00 0Z" fill="#FFF3DC"/>
+</g>
+<g id="cheeks">
+<path transform="matrix(1.8880 0.0000 0.0000 2.1400 500.0000 904.9000)" d="M-83.24 -196.00a17.00 13.00 0 1 0 34.00 0a17.00 13.00 0 1 0 -34.00 0Z" fill="#FF9E9E"/>
+<path transform="matrix(1.8880 0.0000 0.0000 2.1400 500.0000 904.9000)" d="M49.24 -196.00a17.00 13.00 0 1 0 34.00 0a17.00 13.00 0 1 0 -34.00 0Z" fill="#FF9E9E"/>
+</g>
+<g id="eye_left">
+<path transform="matrix(1.8880 0.0000 0.0000 2.1400 428.1887 412.7000)" d="M-19.44 0.00a19.44 32.40 0 1 0 38.88 0a19.44 32.40 0 1 0 -38.88 0Z" fill="#2B2D42"/>
+<path transform="matrix(1.8880 0.0000 0.0000 2.1400 428.1887 412.7000)" d="M-1.50 -10.80a6.50 10.20 0 1 0 13.00 0a6.50 10.20 0 1 0 -13.00 0Z" fill="#fff"/>
+</g>
+<g id="brow_left">
+<path transform="matrix(1.8696 -0.2978 0.2628 2.1192 428.1887 301.4200)" d="M-13 0L13 0" fill="none" stroke="#2B2D42" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g id="eye_right">
+<path transform="matrix(1.8880 0.0000 0.0000 2.1400 571.8113 412.7000)" d="M-19.44 0.00a19.44 32.40 0 1 0 38.88 0a19.44 32.40 0 1 0 -38.88 0Z" fill="#2B2D42"/>
+<path transform="matrix(1.8880 0.0000 0.0000 2.1400 571.8113 412.7000)" d="M-1.50 -10.80a6.50 10.20 0 1 0 13.00 0a6.50 10.20 0 1 0 -13.00 0Z" fill="#fff"/>
+</g>
+<g id="brow_right">
+<path transform="matrix(1.8696 0.2978 -0.2628 2.1192 571.8113 301.4200)" d="M-13 0L13 0" fill="none" stroke="#2B2D42" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g id="mouth">
+<path transform="matrix(1.8880 0.0000 0.0000 2.1400 500.0000 504.7200)" d="M-25.8 -4Q0 2 25.8 -4C25.8 18 -25.8 18 -25.8 -4Z" fill="#8A2F45"/>
+<path transform="matrix(1.8880 0.0000 0.0000 2.1400 500.0000 504.7200)" d="M-11.61 9.90a11.61 3.06 0 1 0 23.22 0a11.61 3.06 0 1 0 -23.22 0Z" fill="#FF8E8E"/>
+</g>
+<g id="arm_left">
+<path transform="matrix(1.8880 0.0000 0.0000 2.1400 500.0000 904.9000)" d="M-88.2 -172Q-127.44 -137.82 -165.55 -133" fill="none" stroke="#2FA8A2" stroke-width="33" stroke-linecap="round" stroke-linejoin="round"/>
+<path transform="matrix(1.8880 0.0000 0.0000 2.1400 500.0000 904.9000)" d="M-187.55 -133.00a22.00 22.00 0 1 0 44.00 0a22.00 22.00 0 1 0 -44.00 0Z" fill="#2FA8A2"/>
+</g>
+<g id="arm_right">
+<path transform="matrix(1.8880 0.0000 0.0000 2.1400 500.0000 904.9000)" d="M88.2 -172Q137.71 -191.8 118.19 -247.34" fill="none" stroke="#2FA8A2" stroke-width="33" stroke-linecap="round" stroke-linejoin="round"/>
+<path transform="matrix(1.8880 0.0000 0.0000 2.1400 500.0000 904.9000)" d="M96.19 -247.34a22.00 22.00 0 1 0 44.00 0a22.00 22.00 0 1 0 -44.00 0Z" fill="#2FA8A2"/>
+</g>
+</svg>
